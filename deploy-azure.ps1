@@ -8,7 +8,7 @@ $ResourceGroup = "F6-Development"
 $Location      = "westeurope"
 $PlanName      = "Linux-F6Development"
 $Sku           = "P1mv3"                      # Free tier. Change to B1 for always-on / better SSE.
-$BaseAppName   = "f6-development-fankarma-platform"
+$BaseAppName   = "f6-development-fanpagekarma-platform"
 $Runtime       = "NODE:24-lts"
 
 # Globally unique app name (base + 5 hex chars). Persisted so re-runs update
@@ -20,7 +20,7 @@ if (Test-Path $stateFile) {
     Write-Host "▶ Reusing existing app from .deploy-state.json" -ForegroundColor Cyan
 } else {
     $suffix  = -join ((1..5) | ForEach-Object { '{0:x}' -f (Get-Random -Max 16) })
-    $AppName = "$BaseAppName-$suffix"
+    $AppName = "$BaseAppName"
     @{ appName = $AppName } | ConvertTo-Json | Set-Content -Path $stateFile -Encoding UTF8
 }
 
